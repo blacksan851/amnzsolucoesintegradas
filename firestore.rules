@@ -34,8 +34,10 @@ service cloud.firestore {
     }
 
     function isBootstrappedAdmin() {
-      return isVerifiedUser() &&
-        request.auth.token.email.lower() == 'albertomateusjr3@gmail.com';
+      return isVerifiedUser() && (
+        request.auth.token.email.lower() == 'albertomateusjr3@gmail.com' ||
+        request.auth.token.email.lower() == 'geral@amnsolucoesintegradas.com'
+      );
     }
 
     function hasUserDoc(uid) {
@@ -72,6 +74,10 @@ service cloud.firestore {
 
     function isOwner(userId) {
       return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isMemberOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
     }
 
     function isSafeUrl(val) {
@@ -253,6 +259,19 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidMemberProfile(data, expectedUid) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'photoURL', 'provider', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'provider', 'createdAt', 'updatedAt']) &&
+        data.uid == expectedUid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 180 &&
+        data.photoURL is string && data.photoURL.size() <= 1000 &&
+        (data.photoURL == '' || data.photoURL.matches('^https://.*$')) &&
+        data.provider in ['google', 'password'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
     // 4. Connection Health Check Document
     match /test/connection {
       allow get: if true;
@@ -354,7 +373,27 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 6. Private Admin Collections (Strictly Isolated from Visitors)
+    // 6. Optional Public Visitor Member Profiles (Strictly Non-Privileged, Owner-Only)
+    match /member_profiles/{userId} {
+      allow get: if isValidId(userId) && (isMemberOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isMemberOwner(userId) &&
+        isValidMemberProfile(incoming(), userId) &&
+        request.auth.token.email is string &&
+        incoming().email == request.auth.token.email.lower() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isMemberOwner(userId) &&
+        isValidMemberProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'provider', 'updatedAt']);
+      allow delete: if isValidId(userId) && (isMemberOwner(userId) || isAdmin());
+    }
+
+    // 7. Private Admin Collections (Strictly Isolated from Visitors)
     match /settings/{docId} {
       allow get: if isStaff() && isValidId(docId);
       allow list: if isAdmin();

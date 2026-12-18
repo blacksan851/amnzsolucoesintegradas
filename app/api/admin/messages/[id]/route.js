@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { deleteMessage, updateMessage } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { messageUpdateSchema } from '@/lib/validation';
 
 export async function PATCH(request, context) {
@@ -25,7 +25,7 @@ export async function PATCH(request, context) {
     return NextResponse.json({ message: updated });
   } catch (err) {
     console.error('Message update error:', err);
-    return NextResponse.json({ error: 'Erro ao actualizar mensagem.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao actualizar mensagem.', auth);
   }
 }
 
@@ -42,6 +42,6 @@ export async function DELETE(request, context) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('Message delete error:', err);
-    return NextResponse.json({ error: 'Erro ao eliminar mensagem.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao eliminar mensagem.', auth);
   }
 }

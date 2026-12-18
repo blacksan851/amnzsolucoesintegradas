@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createProject, getAdminOverview } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { projectInputSchema } from '@/lib/validation';
 
 export async function GET(request) {
@@ -12,7 +12,7 @@ export async function GET(request) {
     return NextResponse.json({ projects: overview.projects });
   } catch (err) {
     console.error('Projects list error:', err);
-    return NextResponse.json({ error: 'Erro ao carregar projectos.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao carregar projectos.', auth);
   }
 }
 
@@ -34,6 +34,6 @@ export async function POST(request) {
     return NextResponse.json({ project: created }, { status: 201 });
   } catch (err) {
     console.error('Project create error:', err);
-    return NextResponse.json({ error: 'Erro ao criar projecto.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao criar projecto.', auth);
   }
 }

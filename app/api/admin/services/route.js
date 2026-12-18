@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createService, getAdminOverview } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { serviceInputSchema } from '@/lib/validation';
 
 export async function GET(request) {
@@ -12,7 +12,7 @@ export async function GET(request) {
     return NextResponse.json({ services: overview.services });
   } catch (err) {
     console.error('Services list error:', err);
-    return NextResponse.json({ error: 'Erro ao carregar serviços.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao carregar serviços.', auth);
   }
 }
 
@@ -34,6 +34,6 @@ export async function POST(request) {
     return NextResponse.json({ service: created }, { status: 201 });
   } catch (err) {
     console.error('Service create error:', err);
-    return NextResponse.json({ error: 'Erro ao criar serviço.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao criar serviço.', auth);
   }
 }

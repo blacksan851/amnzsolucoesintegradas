@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { deleteStaffUser, updateStaffUser } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { userUpdateSchema } from '@/lib/validation';
 
 export async function PATCH(request, context) {
@@ -37,7 +37,7 @@ export async function PATCH(request, context) {
     return NextResponse.json({ user: updated });
   } catch (err) {
     console.error('User update error:', err);
-    return NextResponse.json({ error: 'Erro ao actualizar utilizador.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao actualizar utilizador.', auth);
   }
 }
 
@@ -63,6 +63,6 @@ export async function DELETE(request, context) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('User delete error:', err);
-    return NextResponse.json({ error: 'Erro ao eliminar utilizador.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao eliminar utilizador.', auth);
   }
 }

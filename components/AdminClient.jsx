@@ -93,7 +93,13 @@ const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 export default function AdminClient() {
   const router = useRouter();
-  const { authReady, authorizedUser, getFreshIdToken, signOutAdmin } = useAdminAuth();
+  const {
+    authReady,
+    authorizedUser,
+    getFreshIdToken,
+    signInAdmin,
+    signOutAdmin,
+  } = useAdminAuth();
 
   // CMS & UI state
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -124,13 +130,28 @@ export default function AdminClient() {
     }, 3500);
   }
 
-  const loadOverview = useCallback(async () => {
+  const buildAdminHeaders = useCallback(async (includeJson = false) => {
+    const headers = { 'X-Requested-With': 'AMN-Admin' };
+    if (includeJson) {
+      headers['Content-Type'] = 'application/json';
+    }
     const idToken = await getFreshIdToken();
-    if (!idToken) return;
+    if (idToken) {
+      headers.Authorization = `Bearer ${idToken}`;
+    }
+    return headers;
+  }, [getFreshIdToken]);
+
+  const loadOverview = useCallback(async () => {
+    const headers = await buildAdminHeaders(false);
     const res = await fetch('/api/admin/overview', {
-      headers: { Authorization: `Bearer ${idToken}` },
+      headers,
       cache: 'no-store',
     });
+    if (res.status === 401) {
+      router.replace('/admin/login');
+      return;
+    }
     if (!res.ok) {
       const errData = await res.json().catch(() => ({}));
       throw new Error(errData.error || 'Falha ao carregar dados administrativos.');
@@ -138,7 +159,7 @@ export default function AdminClient() {
     const data = await res.json();
     setCmsData(data);
     setLoadError('');
-  }, [getFreshIdToken]);
+  }, [buildAdminHeaders, router]);
 
   useEffect(() => {
     if (!authReady) return;
@@ -150,12 +171,16 @@ export default function AdminClient() {
     let active = true;
     async function fetchInitial() {
       try {
-        const idToken = await getFreshIdToken();
-        if (!idToken || !active) return;
+        const headers = await buildAdminHeaders(false);
+        if (!active) return;
         const res = await fetch('/api/admin/overview', {
-          headers: { Authorization: `Bearer ${idToken}` },
+          headers,
           cache: 'no-store',
         });
+        if (res.status === 401) {
+          if (active) router.replace('/admin/login');
+          return;
+        }
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData.error || 'Falha ao carregar dados administrativos.');
@@ -176,7 +201,7 @@ export default function AdminClient() {
     return () => {
       active = false;
     };
-  }, [authReady, authorizedUser, getFreshIdToken, router]);
+  }, [authReady, authorizedUser, buildAdminHeaders, router]);
 
   async function handleLogout() {
     setCmsData(null);
@@ -188,19 +213,16 @@ export default function AdminClient() {
   async function apiRequest(url, method, body) {
     setSaving(true);
     try {
-      const idToken = await getFreshIdToken();
-      if (!idToken) {
+      const headers = await buildAdminHeaders(true);
+      const res = await fetch(url, {
+        method,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+      });
+      if (res.status === 401) {
         router.replace('/admin/login');
         return null;
       }
-      const res = await fetch(url, {
-        method,
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${idToken}`,
-        },
-        body: body !== undefined ? JSON.stringify(body) : undefined,
-      });
       const data = await res.json();
       if (!res.ok) {
         showToast(data.error || 'Erro ao executar operação.', 'error');
@@ -685,6 +707,24 @@ export default function AdminClient() {
         </header>
 
         <main className="p-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+          {currentUser?.authMethod === 'company-credentials' && !currentUser?.firebaseLinked && (
+            <div className="rounded-md border border-light-primary/30 bg-light-primary-container/60 text-light-on-primary-container px-gutter-md py-3 flex items-center justify-between gap-4 flex-wrap">
+              <div className="flex items-center gap-2.5 text-body-md">
+                <ShieldCheck className="w-5 h-5 shrink-0 text-light-primary" aria-hidden="true" />
+                <span>
+                  Sessão da empresa activa. Para gravar alterações protegidas directamente no Cloud Firestore, associe a conta Google autorizada.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => signInAdmin()}
+                className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-secondary transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Verificar Google Auth
+              </button>
+            </div>
+          )}
+
           <AnimatePresence>
             {toast.text && (
               <motion.div

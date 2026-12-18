@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createStaffInvite, listUsers } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { userCreateSchema } from '@/lib/validation';
 
 export async function GET(request) {
@@ -12,7 +12,7 @@ export async function GET(request) {
     return NextResponse.json(data);
   } catch (err) {
     console.error('Users list error:', err);
-    return NextResponse.json({ error: 'Erro ao listar utilizadores.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao listar utilizadores.', auth);
   }
 }
 
@@ -40,6 +40,6 @@ export async function POST(request) {
     return NextResponse.json({ invite: result.invite }, { status: 201 });
   } catch (err) {
     console.error('Invite create error:', err);
-    return NextResponse.json({ error: 'Erro ao autorizar utilizador.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao autorizar utilizador.', auth);
   }
 }

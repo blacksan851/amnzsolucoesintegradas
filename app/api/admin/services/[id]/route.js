@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { deleteService, updateService } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { serviceInputSchema } from '@/lib/validation';
 
 export async function PATCH(request, context) {
@@ -25,7 +25,7 @@ export async function PATCH(request, context) {
     return NextResponse.json({ service: updated });
   } catch (err) {
     console.error('Service update error:', err);
-    return NextResponse.json({ error: 'Erro ao actualizar serviço.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao actualizar serviço.', auth);
   }
 }
 
@@ -42,6 +42,6 @@ export async function DELETE(request, context) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('Service delete error:', err);
-    return NextResponse.json({ error: 'Erro ao eliminar serviço.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao eliminar serviço.', auth);
   }
 }

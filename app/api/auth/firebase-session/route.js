@@ -7,6 +7,10 @@ import {
   setAdminSessionCookie,
   verifyFirebaseIdToken,
 } from '@/lib/firebase-server';
+import {
+  clearCachedSessionFirebaseToken,
+  getCachedSessionFirebaseToken,
+} from '@/lib/admin-credentials';
 import { resolveAuthorizedUser } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -20,13 +24,19 @@ export async function GET(request) {
   if (!claims) {
     return NextResponse.json({ authenticated: false, user: null });
   }
+  const authMethod = claims.authMethod || 'firebase-google';
+  const firebaseLinked =
+    authMethod === 'firebase-google' || Boolean(getCachedSessionFirebaseToken(claims.jti));
   return NextResponse.json({
     authenticated: true,
     user: {
       uid: claims.sub,
+      id: claims.sub,
       email: claims.email,
       name: claims.name,
       role: claims.role,
+      authMethod,
+      firebaseLinked,
     },
   });
 }
@@ -75,9 +85,13 @@ export async function POST(request) {
       email: authorizedUser.email,
       name: authorizedUser.name,
       role: authorizedUser.role,
+      authMethod: 'firebase-google',
     });
 
-    const response = NextResponse.json({ ok: true, user: authorizedUser });
+    const response = NextResponse.json({
+      ok: true,
+      user: { ...authorizedUser, authMethod: 'firebase-google', firebaseLinked: true },
+    });
     setAdminSessionCookie(response, sessionJwt);
     return response;
   } catch (err) {
@@ -93,7 +107,15 @@ export async function DELETE(request) {
   if (!isSameOriginOrAjax(request)) {
     return NextResponse.json({ error: 'Origem não autorizada.' }, { status: 403 });
   }
+  const tokenCookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  if (tokenCookie) {
+    const claims = verifySessionToken(decodeURIComponent(tokenCookie));
+    if (claims?.jti) {
+      clearCachedSessionFirebaseToken(claims.jti);
+    }
+  }
   const response = NextResponse.json({ ok: true });
   clearAdminSessionCookie(response);
   return response;
 }
+

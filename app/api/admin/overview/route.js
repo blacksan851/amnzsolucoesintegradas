@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminOverview } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,9 +13,6 @@ export async function GET(request) {
     return NextResponse.json({ ...overview, currentUser: auth.user });
   } catch (err) {
     console.error('Admin overview error:', err);
-    return NextResponse.json(
-      { error: 'Não foi possível carregar os dados do painel.' },
-      { status: 500 }
-    );
+    return handleAdminRouteError(err, 'Não foi possível carregar os dados do painel.', auth);
   }
 }

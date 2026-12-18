@@ -240,6 +240,21 @@
         "seededAt": { "type": "string", "format": "date-time" }
       },
       "required": ["seeded", "seededBy", "seededAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Perfil opcional de visitante autenticado no website público (sem privilégios administrativos).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "provider": { "type": "string", "enum": ["google", "password"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "provider", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -290,6 +305,10 @@
     "/system/{docId}": {
       "schema": { "$ref": "#/entities/SystemSeed" },
       "description": "Sentinela de inicialização única."
+    },
+    "/member_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/MemberProfile" },
+      "description": "Perfis opcionais de visitantes autenticados no website público."
     }
   }
 }

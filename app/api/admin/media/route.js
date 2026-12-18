@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { updateMediaAsset } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { mediaUpdateSchema } from '@/lib/validation';
 
 export async function PATCH(request) {
@@ -21,6 +21,6 @@ export async function PATCH(request) {
     return NextResponse.json({ media: updated });
   } catch (err) {
     console.error('Media update error:', err);
-    return NextResponse.json({ error: 'Erro ao actualizar imagem.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao actualizar imagem.', auth);
   }
 }

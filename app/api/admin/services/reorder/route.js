@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { reorderServices } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { serviceReorderSchema } from '@/lib/validation';
 
 export async function PATCH(request) {
@@ -21,6 +21,6 @@ export async function PATCH(request) {
     return NextResponse.json({ services: updated });
   } catch (err) {
     console.error('Services reorder error:', err);
-    return NextResponse.json({ error: 'Erro ao reordenar serviços.' }, { status: 500 });
+    return handleAdminRouteError(err, 'Erro ao reordenar serviços.', auth);
   }
 }

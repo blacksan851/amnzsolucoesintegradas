@@ -1,15 +1,37 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
-import { AlertCircle, ExternalLink, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import {
+  AlertCircle,
+  ExternalLink,
+  KeyRound,
+  Loader2,
+  Lock,
+  Mail,
+  ShieldCheck,
+} from 'lucide-react';
 import { useAdminAuth } from './AdminAuthProvider';
 
 export default function AdminLoginClient() {
   const router = useRouter();
-  const { authReady, authorizedUser, authError, signingIn, signInAdmin } = useAdminAuth();
+  const {
+    authReady,
+    authorizedUser,
+    authError,
+    signingIn,
+    credentialStatus,
+    signInAdmin,
+    signInWithCompanyCredentials,
+    claimCompanyPassword,
+    setAuthError,
+  } = useAdminAuth();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [setupMode, setSetupMode] = useState(false);
 
   useEffect(() => {
     if (authReady && authorizedUser) {
@@ -17,10 +39,23 @@ export default function AdminLoginClient() {
     }
   }, [authReady, authorizedUser, router]);
 
-  async function handleLoginClick() {
+  async function handleGoogleLoginClick() {
     const user = await signInAdmin();
     if (user) {
       router.replace('/admin/dashboard');
+    }
+  }
+
+  async function handleCredentialsSubmit(e) {
+    e.preventDefault();
+    const res = setupMode
+      ? await claimCompanyPassword(email, password)
+      : await signInWithCompanyCredentials(email, password);
+
+    if (res?.ok && res.user) {
+      router.replace('/admin/dashboard');
+    } else if (res?.code === 'NOT_CONFIGURED') {
+      setSetupMode(true);
     }
   }
 
@@ -56,16 +91,16 @@ export default function AdminLoginClient() {
           </Link>
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <div className="inline-flex items-center gap-2 text-light-primary font-label text-label-sm uppercase tracking-wider">
             <Lock className="w-4 h-4" aria-hidden="true" />
-            <span>Acesso Protegido por Firebase Auth</span>
+            <span>Acesso Exclusivo da Administração</span>
           </div>
           <h2 className="font-headline text-headline-md text-light-on-surface">
             Autenticação Administrativa
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Apenas administradores e editores autorizados podem aceder ao painel de gestão institucional da AMN Soluções Integradas, LDA.
+            Contas públicas de visitantes não possuem acesso a este painel. Entre com as credenciais institucionais ou com a conta Google autorizada.
           </p>
         </div>
 
@@ -79,12 +114,100 @@ export default function AdminLoginClient() {
           </div>
         )}
 
+        <form onSubmit={handleCredentialsSubmit} className="flex flex-col gap-gutter-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-label-sm text-light-on-surface uppercase tracking-wider">
+              {setupMode ? 'Definir Senha Inicial da Empresa' : 'Credenciais da Empresa'}
+            </span>
+            {!credentialStatus.configured && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthError('');
+                  setSetupMode((prev) => !prev);
+                }}
+                className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
+              >
+                {setupMode ? 'Já tenho senha definida' : 'Primeiro acesso? Definir senha'}
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="admin-company-email" className="font-label text-label-sm text-light-on-surface">
+              Email da Empresa
+            </label>
+            <div className="relative">
+              <Mail
+                className="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="admin-company-email"
+                type="email"
+                required
+                autoComplete="username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="email@empresa.com"
+                className="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 pr-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="admin-company-password" className="font-label text-label-sm text-light-on-surface">
+              {setupMode ? 'Definir Senha Administrativa' : 'Senha Administrativa'}
+            </label>
+            <div className="relative">
+              <KeyRound
+                className="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="admin-company-password"
+                type="password"
+                required
+                minLength={6}
+                autoComplete={setupMode ? 'new-password' : 'current-password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 pr-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={!authReady || signingIn}
+            className="mt-1 w-full py-3 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-sm"
+          >
+            {signingIn ? (
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Lock className="w-4 h-4" aria-hidden="true" />
+            )}
+            <span>
+              {setupMode ? 'Guardar Senha e Entrar no Painel' : 'Entrar com Email da Empresa'}
+            </span>
+          </button>
+        </form>
+
+        <div className="flex items-center gap-3">
+          <div className="h-px flex-1 bg-light-outline-variant/50" />
+          <span className="font-label text-label-sm text-light-on-surface-variant uppercase">
+            ou via Google autorizado
+          </span>
+          <div className="h-px flex-1 bg-light-outline-variant/50" />
+        </div>
+
         <div className="flex flex-col gap-gutter-sm">
           <button
             type="button"
-            onClick={handleLoginClick}
+            onClick={handleGoogleLoginClick}
             disabled={!authReady || signingIn}
-            className="w-full py-3.5 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors inline-flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 shadow-sm"
+            className="w-full py-3 px-4 rounded border border-light-primary text-light-primary bg-light-surface hover:bg-light-primary-container/40 font-label text-label-lg transition-colors inline-flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
           >
             {!authReady || signingIn ? (
               <>
@@ -100,7 +223,7 @@ export default function AdminLoginClient() {
           </button>
 
           <p className="font-body text-xs text-light-on-surface-variant text-center pt-1">
-            Sessão protegida com validação de token no servidor e regras RBAC no Cloud Firestore.
+            Validação de credenciais executada exclusivamente no servidor com sessão HttpOnly segura e regras RBAC no Cloud Firestore.
           </p>
         </div>
       </motion.div>

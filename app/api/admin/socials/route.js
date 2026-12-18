@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { replaceSocialLinks } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { socialLinksUpdateSchema } from '@/lib/validation';
 
 export async function PUT(request) {
@@ -21,9 +21,6 @@ export async function PUT(request) {
     return NextResponse.json({ socials });
   } catch (err) {
     console.error('Socials update error:', err);
-    return NextResponse.json(
-      { error: 'Erro ao guardar redes sociais.' },
-      { status: 500 }
-    );
+    return handleAdminRouteError(err, 'Erro ao guardar redes sociais.', auth);
   }
 }

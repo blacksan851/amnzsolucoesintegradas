@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { updateSiteSettings } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { settingsUpdateSchema } from '@/lib/validation';
 
 export async function PATCH(request) {
@@ -21,9 +21,6 @@ export async function PATCH(request) {
     return NextResponse.json({ settings });
   } catch (err) {
     console.error('Settings update error:', err);
-    return NextResponse.json(
-      { error: 'Erro ao guardar configurações.' },
-      { status: 500 }
-    );
+    return handleAdminRouteError(err, 'Erro ao guardar configurações.', auth);
   }
 }

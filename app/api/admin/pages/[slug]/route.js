@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { updatePageConfig } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { pageUpdateSchema } from '@/lib/validation';
 
 export async function PATCH(request, context) {
@@ -22,9 +22,6 @@ export async function PATCH(request, context) {
     return NextResponse.json({ page });
   } catch (err) {
     console.error('Page update error:', err);
-    return NextResponse.json(
-      { error: 'Erro ao actualizar configuração da página.' },
-      { status: 500 }
-    );
+    return handleAdminRouteError(err, 'Erro ao actualizar configuração da página.', auth);
   }
 }

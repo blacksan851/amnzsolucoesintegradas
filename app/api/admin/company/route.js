@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { updateCompanyInfo } from '@/lib/db';
-import { requireAuthenticatedUser } from '@/lib/route-auth';
+import { handleAdminRouteError, requireAuthenticatedUser } from '@/lib/route-auth';
 import { companyUpdateSchema } from '@/lib/validation';
 
 export async function PATCH(request) {
@@ -21,9 +21,6 @@ export async function PATCH(request) {
     return NextResponse.json({ company: updated });
   } catch (err) {
     console.error('Company update error:', err);
-    return NextResponse.json(
-      { error: 'Erro ao actualizar dados da empresa.' },
-      { status: 500 }
-    );
+    return handleAdminRouteError(err, 'Erro ao actualizar dados da empresa.', auth);
   }
 }
