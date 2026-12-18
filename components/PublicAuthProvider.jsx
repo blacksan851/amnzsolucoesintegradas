@@ -16,6 +16,14 @@ import {
 
 const PublicAuthContext = createContext(null);
 
+function isEmailProviderDisabledError(err) {
+  const code = err?.code || '';
+  return (
+    code === 'auth/operation-not-allowed' ||
+    code === 'auth/admin-restricted-operation'
+  );
+}
+
 function mapPublicFirebaseError(err, fallback) {
   const code = err?.code || '';
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
@@ -23,9 +31,6 @@ function mapPublicFirebaseError(err, fallback) {
   }
   if (code === 'auth/popup-blocked') {
     return 'O navegador bloqueou a janela de início de sessão Google. Permita pop-ups e tente novamente.';
-  }
-  if (code === 'auth/operation-not-allowed') {
-    return 'O registo por email e palavra-passe aguarda activação na consola Firebase. Pode entrar imediatamente com a sua conta Google.';
   }
   if (code === 'auth/email-already-in-use') {
     return 'Este endereço de email já possui conta. Seleccione "Entrar" para aceder.';
@@ -55,7 +60,25 @@ function buildImmediateProfile(fbUser) {
     email,
     photoURL: sanitizeHttpsPhotoUrl(fbUser.photoURL),
     provider: resolveMemberProvider(fbUser),
+    authSource: 'firebase',
   };
+}
+
+async function callPublicAccountApi(method, body) {
+  const res = await fetch('/api/auth/public-account', {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'AMN-Public',
+    },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    cache: 'no-store',
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || 'Não foi possível concluir a operação.');
+  }
+  return data;
 }
 
 export function PublicAuthProvider({ children }) {
@@ -71,8 +94,17 @@ export function PublicAuthProvider({ children }) {
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       if (!active) return;
       if (!fbUser) {
-        setUser(null);
-        setAuthReady(true);
+        try {
+          const res = await fetch('/api/auth/public-account', { cache: 'no-store' });
+          const data = await res.json().catch(() => ({}));
+          if (active) {
+            setUser(data?.authenticated && data.user ? data.user : null);
+          }
+        } catch {
+          if (active) setUser(null);
+        } finally {
+          if (active) setAuthReady(true);
+        }
         return;
       }
 
@@ -82,7 +114,7 @@ export function PublicAuthProvider({ children }) {
 
       const synced = await syncMemberProfile(fbUser);
       if (active && synced) {
-        setUser(synced);
+        setUser({ ...synced, authSource: 'firebase' });
       }
     });
 
@@ -109,9 +141,12 @@ export function PublicAuthProvider({ children }) {
     try {
       const cred = await signInWithGoogle();
       const synced = await syncMemberProfile(cred.user, 'google');
-      if (synced) setUser(synced);
+      const finalProfile = synced
+        ? { ...synced, authSource: 'firebase' }
+        : buildImmediateProfile(cred.user);
+      setUser(finalProfile);
       setAccountModalOpen(false);
-      return synced;
+      return finalProfile;
     } catch (err) {
       setAuthError(mapPublicFirebaseError(err, 'Não foi possível entrar com a conta Google.'));
       return null;
@@ -123,13 +158,32 @@ export function PublicAuthProvider({ children }) {
   async function signInEmail(email, password) {
     setAuthError('');
     setBusy(true);
+    const cleanEmail = email.trim();
     try {
-      const cred = await signInWithEmail(email.trim(), password);
+      const cred = await signInWithEmail(cleanEmail, password);
       const synced = await syncMemberProfile(cred.user, 'password');
-      if (synced) setUser(synced);
+      const finalProfile = synced
+        ? { ...synced, authSource: 'firebase' }
+        : buildImmediateProfile(cred.user);
+      setUser(finalProfile);
       setAccountModalOpen(false);
-      return synced;
+      return finalProfile;
     } catch (err) {
+      if (isEmailProviderDisabledError(err)) {
+        try {
+          const data = await callPublicAccountApi('POST', {
+            action: 'login',
+            email: cleanEmail,
+            password,
+          });
+          setUser(data.user);
+          setAccountModalOpen(false);
+          return data.user;
+        } catch (fallbackErr) {
+          setAuthError(fallbackErr.message || 'Email ou palavra-passe incorrectos.');
+          return null;
+        }
+      }
       setAuthError(mapPublicFirebaseError(err, 'Não foi possível iniciar sessão.'));
       return null;
     } finally {
@@ -140,13 +194,34 @@ export function PublicAuthProvider({ children }) {
   async function registerEmail({ name, email, password }) {
     setAuthError('');
     setBusy(true);
+    const cleanEmail = email.trim();
+    const cleanName = name.trim();
     try {
-      const cred = await signUpWithEmail(email.trim(), password, name);
+      const cred = await signUpWithEmail(cleanEmail, password, cleanName);
       const synced = await syncMemberProfile(cred.user, 'password');
-      if (synced) setUser(synced);
+      const finalProfile = synced
+        ? { ...synced, authSource: 'firebase' }
+        : buildImmediateProfile(cred.user);
+      setUser(finalProfile);
       setAccountModalOpen(false);
-      return synced;
+      return finalProfile;
     } catch (err) {
+      if (isEmailProviderDisabledError(err)) {
+        try {
+          const data = await callPublicAccountApi('POST', {
+            action: 'register',
+            name: cleanName,
+            email: cleanEmail,
+            password,
+          });
+          setUser(data.user);
+          setAccountModalOpen(false);
+          return data.user;
+        } catch (fallbackErr) {
+          setAuthError(fallbackErr.message || 'Não foi possível criar a conta.');
+          return null;
+        }
+      }
       setAuthError(mapPublicFirebaseError(err, 'Não foi possível criar a conta.'));
       return null;
     } finally {
@@ -159,8 +234,13 @@ export function PublicAuthProvider({ children }) {
     if (!cleanName) return false;
     setBusy(true);
     try {
-      const updated = await updateFirebaseDisplayName(cleanName);
-      if (updated) setUser(updated);
+      if (auth.currentUser) {
+        const updated = await updateFirebaseDisplayName(cleanName);
+        if (updated) setUser({ ...updated, authSource: 'firebase' });
+        return true;
+      }
+      const data = await callPublicAccountApi('PATCH', { displayName: cleanName });
+      if (data?.user) setUser(data.user);
       return true;
     } catch (err) {
       setAuthError(mapPublicFirebaseError(err, 'Não foi possível actualizar o nome.'));
@@ -173,7 +253,13 @@ export function PublicAuthProvider({ children }) {
   async function signOutMember() {
     setBusy(true);
     try {
-      await logOutFirebase();
+      await fetch('/api/auth/public-account', {
+        method: 'DELETE',
+        headers: { 'X-Requested-With': 'AMN-Public' },
+      }).catch(() => {});
+      if (auth.currentUser) {
+        await logOutFirebase().catch(() => {});
+      }
       setUser(null);
     } finally {
       setBusy(false);

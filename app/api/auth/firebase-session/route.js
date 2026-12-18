@@ -21,7 +21,11 @@ export async function GET(request) {
     return NextResponse.json({ authenticated: false, user: null });
   }
   const claims = verifySessionToken(decodeURIComponent(tokenCookie));
-  if (!claims) {
+  if (
+    !claims ||
+    claims.tokenType === 'public-member' ||
+    (claims.role !== 'ADMIN' && claims.role !== 'EDITOR')
+  ) {
     return NextResponse.json({ authenticated: false, user: null });
   }
   const authMethod = claims.authMethod || 'firebase-google';
