@@ -1,0 +1,706 @@
+<!DOCTYPE html><html lang="pt"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMN Soluções Integradas, LDA — Construímos Soluções. Criamos Oportunidades.</title>
+  <meta name="description" content="A AMN Soluções Integradas, LDA é uma empresa multidisciplinar em Moçambique dedicada a soluções integradas em serviços, comércio e projectos.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ad37cc1d13d06629===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'verde-principal': '#087A50',
+        'verde-secundario': '#00A879',
+        'verde-claro': '#CFE6DC',
+        'branco': '#FFFFFF',
+        'cinza-claro': '#F4F7F5',
+        'cinza-escuro': '#26332D',
+        'success': '#087A50',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#087A50',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CFE6DC',
+        'light-on-primary-container': '#002112',
+        'light-secondary': '#006C4C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#78FAC4',
+        'light-on-secondary-container': '#003826',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#26332D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7F5',
+        'light-surface-container': '#E8F1EC',
+        'light-surface-container-high': '#DDECE3',
+        'light-on-surface': '#26332D',
+        'light-on-surface-variant': '#3E4942',
+        'light-outline': '#6E7A71',
+        'light-outline-variant': '#BEC9C0',
+        'light-inverse-surface': '#26332D',
+        'light-inverse-on-surface': '#F4F7F5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .clip-diagonal-hero { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%); }
+    .clip-diagonal-accent { clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER INSTITUCIONAL -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/40">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Logotipo AMN -->
+      <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+        <div class="w-10 h-10 rounded bg-verde-principal flex items-center justify-center shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18L10.5 5H13.5L20 18H16.8L15.3 14.8H8.7L7.2 18H4ZM9.8 12.2H14.2L12 7.5L9.8 12.2Z" fill="#FFFFFF"></path>
+            <path d="M3 20.5H21" stroke="#00A879" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight leading-none" data-design-text-token="title-md">AMN</span>
+          <span class="font-label text-label-sm text-light-primary tracking-wider uppercase leading-none mt-1" data-design-text-token="label-sm">Soluções Integradas</span>
+        </div>
+      </a>
+
+      <!-- Menu de Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#inicio" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Início</a>
+        <a href="#sobre-nos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Sobre Nós</a>
+        <a href="#servicos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Serviços</a>
+        <a href="#projectos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Projectos</a>
+        <a href="#contactos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Contactos</a>
+      </nav>
+
+      <!-- Acção Principal + Menu Mobile -->
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-primary -->
+        <a href="#contactos" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-secundario transition-colors duration-state-change shadow-sm">
+          <span data-design-text-token="label-lg">Solicitar Orçamento</span>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant/40 bg-light-surface px-page-margin py-gutter-lg">
+      <nav aria-label="Navegação mobile" class="flex flex-col gap-gutter-md">
+        <a href="#inicio" class="font-label text-label-lg text-light-primary py-1" data-design-text-token="label-lg">Início</a>
+        <a href="#sobre-nos" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Sobre Nós</a>
+        <a href="#servicos" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Serviços</a>
+        <a href="#projectos" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Projectos</a>
+        <a href="#contactos" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Contactos</a>
+        <a href="#contactos" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Solicitar Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO SECTION PREMIUM (GRELHA EXECUTIVA) -->
+    <section id="inicio" class="bg-cinza-escuro text-branco">
+      <div class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-gutter-xl lg:pt-16 lg:pb-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-verde-principal/40 border border-verde-secundario/40 text-verde-claro">
+          <span class="w-2 h-2 rounded-full bg-verde-secundario shrink-0"></span>
+          <span class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Moçambique · Actuação Multissectorial</span>
+        </div>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-branco text-balance max-w-4xl">CONSTRUÍMOS SOLUÇÕES. <span class="text-verde-claro">CRIAMOS OPORTUNIDADES.</span></h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-verde-claro max-w-2xl text-pretty">A AMN Soluções Integradas é uma empresa multidisciplinar dedicada a oferecer soluções integradas em serviços, comércio e projectos, com foco na inovação, eficiência e qualidade.</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#servicos" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-verde-principal text-branco font-label text-label-lg hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-claro transition-colors duration-state-change shadow-md">
+            <span data-design-text-token="label-lg">Conheça os nossos serviços</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#contactos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded border border-verde-claro/60 bg-cinza-escuro/80 text-branco font-label text-label-lg hover:bg-verde-claro hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-claro transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Entre em contacto</span>
+          </a>
+        </div>
+
+        <!-- Imagem Panorâmica Enquadrada -->
+        <div class="w-full rounded-lg overflow-hidden shadow-lg border border-verde-secundario/30 mt-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXwlgYuwI41Iav3Nmvn8yvcIKRX-KwxLKp1hGDGFLGiAP8Bvf7ZcPgwjmkDikKnOF6gT59tfomG2MrDj8rAIYCXk5RW4lB2bc-ZnMXmcDNknhTuiY44Psq9D3Lqm94Lwpujl7ftxUCTCCN0OssclZYryLTa8oz689uQNlT-V5I3bKM6Iyogz17UPxI2hZMEGaMS3ayGFImGthisoYM1jwDL6iS_efX9Q1_GPr0zVZWaufaus58SIzd_BPzEasLCQ" alt="Sede corporativa moderna da AMN Soluções Integradas em ambiente empresarial" class="w-full h-[260px] lg:h-[380px] object-cover" data-stitch-original-src="9ddb9bed8536e842===../../images/hero_corporate_africa.jpg">
+        </div>
+      </div>
+
+      <!-- Barra de Indicadores Institucionais -->
+      <div class="bg-verde-principal border-t border-verde-secundario/30">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded bg-cinza-escuro/40 text-branco inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            </span>
+            <div>
+              <p class="font-headline text-title-md text-branco tabular-nums" data-design-text-token="title-md">07 Áreas</p>
+              <p class="font-body text-body-md text-branco/90" data-design-text-token="body-md">Actuação Estratégica</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded bg-cinza-escuro/40 text-branco inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">layers</span>
+            </span>
+            <div>
+              <p class="font-headline text-title-md text-branco" data-design-text-token="title-md">End-to-End</p>
+              <p class="font-body text-body-md text-branco/90" data-design-text-token="body-md">Soluções Completas</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded bg-cinza-escuro/40 text-branco inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">verified_user</span>
+            </span>
+            <div>
+              <p class="font-headline text-title-md text-branco" data-design-text-token="title-md">Conformidade</p>
+              <p class="font-body text-body-md text-branco/90" data-design-text-token="body-md">Rigor Legal e Fiscal</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded bg-cinza-escuro/40 text-branco inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">location_on</span>
+            </span>
+            <div>
+              <p class="font-headline text-title-md text-branco" data-design-text-token="title-md">Matola · Maputo</p>
+              <p class="font-body text-body-md text-branco/90" data-design-text-token="body-md">Moçambique e Região</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE A EMPRESA & MISSÃO, VISÃO E VALORES -->
+    <section id="sobre-nos" class="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant/30">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-section-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden shadow-md border border-light-outline-variant/40 border-b-4 border-b-verde-principal bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZLwLHOxPizDDsnPP_p-aZ3B0YYhwEsn2bpuK0lQQvFS5YYILnIwMww8ebK1SlF_r4pJt5-NCbq_KRMUeS4B3jg69fpLujg83rQZrBBMr4fhSso7yaYl1UrgB8T3gfDELOb3n--iidnSZv-fOIA7QaxtDHBgNkH0B0aN4blMukFpwFsDimlSbMlaxCRSec8fCIMZthF43YVL4JIlp3L6wLbw6jUceei1S6vPfK-eix7NTLzkeAiFXCDPA10qo" alt="Equipa executiva da AMN Soluções Integradas em reunião de coordenação de projectos" class="w-full h-[340px] object-cover" data-stitch-original-src="0fb76eede1ff8635===../../images/about_institutional.jpg">
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Apresentação Institucional</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">QUEM SOMOS</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              A AMN Soluções Integradas, LDA é uma sociedade por quotas de responsabilidade limitada, constituída por tempo indeterminado, com sede no Bairro Matola A, Cidade da Matola, Província de Maputo, actuando em múltiplos sectores estratégicos com foco em soluções integradas, inovação e eficiência operacional.
+            </p>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              A empresa foi criada para responder às necessidades do mercado moçambicano e regional, oferecendo serviços e produtos diversificados com elevados padrões de qualidade, profissionalismo e compromisso.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-light-surface border border-light-outline-variant/50 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px] text-light-primary">apartment</span>
+                Sociedade por Quotas (LDA)
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-light-surface border border-light-outline-variant/50 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px] text-light-primary">location_on</span>
+                Matola A · Maputo
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Missão, Visão e Valores -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-principal p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+            <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]">target</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">MISSÃO</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Fornecer soluções integradas em serviços, comércio e projectos, contribuindo para o crescimento sustentável dos nossos clientes e parceiros através de inovação, eficiência e qualidade.
+            </p>
+          </article>
+
+          <article class="bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-secundario p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+            <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]">visibility</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">VISÃO</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Ser uma empresa de referência em Moçambique e na região, reconhecida pela diversidade de serviços, excelência operacional e capacidade de implementação de projectos multidisciplinares.
+            </p>
+          </article>
+
+          <article class="bg-cinza-escuro text-branco rounded-md border-t-4 border-t-verde-secundario p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+            <div class="w-11 h-11 rounded bg-verde-principal text-branco inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-branco" data-design-text-token="title-lg">VALORES</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-body text-body-md text-verde-claro">
+              <li class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-[16px] text-verde-secundario shrink-0">check_circle</span><span data-design-text-token="body-md">Profissionalismo</span></li>
+              <li class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-[16px] text-verde-secundario shrink-0">check_circle</span><span data-design-text-token="body-md">Compromisso</span></li>
+              <li class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-[16px] text-verde-secundario shrink-0">check_circle</span><span data-design-text-token="body-md">Inovação</span></li>
+              <li class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-[16px] text-verde-secundario shrink-0">check_circle</span><span data-design-text-token="body-md">Eficiência</span></li>
+              <li class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-[16px] text-verde-secundario shrink-0">check_circle</span><span data-design-text-token="body-md">Qualidade</span></li>
+              <li class="flex items-center gap-gutter-xs min-w-0"><span class="material-symbols-outlined text-[16px] text-verde-secundario shrink-0">check_circle</span><span data-design-text-token="body-md">Responsabilidade</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREAS DE ACTUAÇÃO E SERVIÇOS (7 SECÇÕES INDEPENDENTES) -->
+    <section id="servicos" class="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant/30">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Capacidade Multidisciplinar</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Áreas de Actuação e Serviços</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Sete unidades operacionais integradas para responder com agilidade e rigor técnico às exigências de cada sector.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" role="tablist" aria-label="Filtrar áreas de actuação">
+              <button type="button" data-filter="all" class="service-filter-btn px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Todas (7)</button>
+              <button type="button" data-filter="comercio" class="service-filter-btn px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary font-label text-label-sm transition-colors duration-state-change">Comércio &amp; Indústria</button>
+              <button type="button" data-filter="operacoes" class="service-filter-btn px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary font-label text-label-sm transition-colors duration-state-change">Logística &amp; Projectos</button>
+            </div>
+          </div>
+
+          <div id="services-grid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- 01 -->
+          <article data-category="comercio" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card group bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-principal p-gutter-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-primary tracking-wider" data-design-text-token="label-sm">01 · COMUNICAÇÃO</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mt-0.5" data-design-text-token="title-lg">Marketing e Publicidade</h3>
+                </div>
+                <span class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">campaign</span>
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• Serviços de marketing estratégico</li>
+                <li>• Publicidade corporativa e institucional</li>
+                <li>• Produção de materiais promocionais</li>
+                <li>• Estampagem personalizada</li>
+              </ul>
+            </div>
+            <a href="#contactos" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary pt-gutter-sm border-t border-light-outline-variant/30">
+              <span data-design-text-token="label-sm">Solicitar proposta</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 02 -->
+          <article data-category="comercio" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card group bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-secundario p-gutter-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-primary tracking-wider" data-design-text-token="label-sm">02 · FORNECIMENTO</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mt-0.5" data-design-text-token="title-lg">Comércio Geral</h3>
+                </div>
+                <span class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">storefront</span>
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• Comercialização de material de construção</li>
+                <li>• Venda de peças automóveis</li>
+                <li>• Venda de peças para máquinas industriais</li>
+              </ul>
+            </div>
+            <a href="#contactos" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary pt-gutter-sm border-t border-light-outline-variant/30">
+              <span data-design-text-token="label-sm">Solicitar proposta</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 03 -->
+          <article data-category="comercio" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card group bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-principal p-gutter-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-primary tracking-wider" data-design-text-token="label-sm">03 · PRODUÇÃO</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mt-0.5" data-design-text-token="title-lg">Indústria</h3>
+                </div>
+                <span class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• Actividade industrial diversa</li>
+                <li>• Fornecimento e apoio a operações industriais</li>
+              </ul>
+            </div>
+            <a href="#contactos" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary pt-gutter-sm border-t border-light-outline-variant/30">
+              <span data-design-text-token="label-sm">Solicitar proposta</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 04 -->
+          <article data-category="operacoes" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card group bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-secundario p-gutter-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-primary tracking-wider" data-design-text-token="label-sm">04 · COMÉRCIO EXTERNO</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mt-0.5" data-design-text-token="title-lg">Importação e Exportação</h3>
+                </div>
+                <span class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">public</span>
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• Importação de bens e equipamentos</li>
+                <li>• Exportação de produtos diversos</li>
+                <li>• Gestão de processos comerciais internacionais</li>
+              </ul>
+            </div>
+            <a href="#contactos" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary pt-gutter-sm border-t border-light-outline-variant/30">
+              <span data-design-text-token="label-sm">Solicitar proposta</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 05 -->
+          <article data-category="operacoes" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card group bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-principal p-gutter-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-primary tracking-wider" data-design-text-token="label-sm">05 · MOBILIDADE</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mt-0.5" data-design-text-token="title-lg">Transporte e Logística</h3>
+                </div>
+                <span class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">local_shipping</span>
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• Transporte de mercadorias</li>
+                <li>• Serviços logísticos integrados</li>
+                <li>• Apoio à cadeia de abastecimento</li>
+              </ul>
+            </div>
+            <a href="#contactos" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary pt-gutter-sm border-t border-light-outline-variant/30">
+              <span data-design-text-token="label-sm">Solicitar proposta</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 06 -->
+          <article data-category="operacoes" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card group bg-light-surface rounded-md border border-light-outline-variant/40 border-t-4 border-t-verde-secundario p-gutter-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-primary tracking-wider" data-design-text-token="label-sm">06 · ENGENHARIA E GESTÃO</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mt-0.5" data-design-text-token="title-lg">Implementação de Projectos</h3>
+                </div>
+                <span class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">engineering</span>
+                </span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• Implementação de projectos diversos</li>
+                <li>• Gestão e coordenação de projectos multidisciplinares</li>
+                <li>• Soluções técnicas e operacionais adaptadas ao cliente</li>
+              </ul>
+            </div>
+            <a href="#contactos" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary pt-gutter-sm border-t border-light-outline-variant/30">
+              <span data-design-text-token="label-sm">Solicitar proposta</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+          </div>
+        </div>
+
+        <!-- 07 Destaque horizontal -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-cinza-escuro text-branco rounded-md p-gutter-xl shadow-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-12 h-12 rounded bg-verde-principal text-branco inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]">handshake</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-verde-claro uppercase tracking-wider" data-design-text-token="label-sm">07 · Alianças Estratégicas</span>
+              <h3 class="font-headline text-title-lg text-branco" data-design-text-token="title-lg">Participações Societárias</h3>
+              <p class="font-body text-body-md text-verde-claro max-w-2xl" data-design-text-token="body-md">
+                Participação em sociedades com objecto social igual ou distinto e desenvolvimento de parcerias estratégicas de longo prazo.
+              </p>
+            </div>
+          </div>
+          <a href="#contactos" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-verde-claro text-light-on-primary-container font-label text-label-lg hover:bg-branco transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Propor Parceria</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS COMPETITIVOS & COMPROMISSO INSTITUCIONAL -->
+    <section class="bg-light-surface-container-low py-section-sm lg:py-section-lg border-b border-light-outline-variant/30">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <!-- Compromisso Institucional Horizontal -->
+        <div class="rounded-lg overflow-hidden shadow-md border border-light-outline-variant/40 bg-verde-principal text-branco grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_yxGP-rJHajCiGDaOLz-bjBz4quIepmVJNBc53rZ6zP4zBQjScIVUg5seFf7UxhDfYyY_J4YqUnZhTVGHGraXNUso8U5xP38l7bgVSWXaEQb485BVWtOXMJ3qjytlzL6KEo3n5-NiTSKC4IvSbUWxYmimx3TIbkrYzZZmflCXD6BSqdlCAqGLM9uCvMvdYe1Gkg6VEOV-OnyRElwSJGCWDUsm67YX1qvu93hSUe-pt2hg9Fo2u4NMMjFjZyk" alt="Operações logísticas e industriais integradas em Moçambique" class="w-full h-[240px] lg:h-full object-cover" data-stitch-original-src="fa88fd7f31e21846===../../images/logistics_industrial.jpg">
+          </div>
+          <div class="lg:col-span-7 p-gutter-xl flex flex-col justify-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-branco">verified_user</span>
+              <h3 class="font-headline text-headline-md text-branco" data-design-text-token="headline-md">Compromisso Institucional</h3>
+            </div>
+            <p class="font-body text-body-lg text-branco text-pretty" data-design-text-token="body-lg">
+              A AMN Soluções Integradas, LDA pauta a sua actuação pelo cumprimento rigoroso da legislação moçambicana, boas práticas empresariais e respeito pelos seus clientes, parceiros e colaboradores.
+            </p>
+          </div>
+        </div>
+
+        <!-- Diferenciais Competitivos em Grelha -->
+        <div class="flex flex-col gap-gutter-lg">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Posicionamento Estratégico</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1" data-design-text-token="headline-lg">Diferenciais Competitivos</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="bg-light-surface rounded-md border border-light-outline-variant/40 p-gutter-md shadow-sm hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">hub</span></span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Actuação multissectorial integrada</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">01</span>
+            </div>
+            <div class="bg-light-surface rounded-md border border-light-outline-variant/40 p-gutter-md shadow-sm hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">sync_alt</span></span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Capacidade de adaptação a diferentes mercados</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">02</span>
+            </div>
+            <div class="bg-light-surface rounded-md border border-light-outline-variant/40 p-gutter-md shadow-sm hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">bolt</span></span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Estrutura flexível e dinâmica</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">03</span>
+            </div>
+            <div class="bg-light-surface rounded-md border border-light-outline-variant/40 p-gutter-md shadow-sm hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">layers</span></span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Foco em soluções completas (End-to-End)</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">04</span>
+            </div>
+            <div class="md:col-span-2 bg-light-surface rounded-md border border-light-outline-variant/40 p-gutter-md shadow-sm hover:border-light-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">gavel</span></span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Conformidade legal e institucional</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTOS (ESTADO VAZIO INSTITUCIONAL ATÉ PUBLICAÇÃO NO ADMIN) -->
+    <section id="projectos" class="bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant/30">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Portfólio Dinâmico</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Projectos Realizados</h2>
+        </div>
+
+        <div class="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-section-sm text-center flex flex-col items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">folder_open</span>
+          </span>
+          <div class="max-w-md flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Galeria em actualização</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Os projectos concluídos pela AMN Soluções Integradas serão publicados nesta galeria directamente através do Painel Administrativo.
+            </p>
+          </div>
+          <a href="#contactos" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded border border-light-primary bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Solicitar Portfólio Institucional</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMADA PARA CONTACTO -->
+    <section id="contactos" class="bg-cinza-escuro text-branco py-section-sm">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-md text-branco" data-design-text-token="headline-md">Precisa de uma solução integrada para a sua empresa?</h2>
+          <p class="font-body text-body-md text-verde-claro" data-design-text-token="body-md">
+            A nossa equipa técnica e comercial está disponível para analisar o seu projecto e apresentar uma proposta à medida.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <a href="#contactos" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-verde-claro text-light-on-primary-container font-label text-label-lg hover:bg-branco transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Solicitar Orçamento</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ COMPLETO -->
+  <footer class="bg-cinza-escuro text-verde-claro border-t border-light-outline/30">
+    <div class="max-w-7xl mx-auto px-page-margin py-section-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <p class="font-headline text-title-lg text-branco" data-design-text-token="title-lg">AMN SOLUÇÕES INTEGRADAS, LDA.</p>
+        <p class="font-body text-body-md text-verde-claro max-w-prose" data-design-text-token="body-md">
+          &#34;Soluções integradas, inovação e eficiência operacional.&#34;
+        </p>
+        <p class="font-body text-body-md text-verde-claro/90 flex items-start gap-gutter-xs" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[18px] text-verde-secundario shrink-0 mt-0.5">location_on</span>
+          <span>Bairro Matola A, Cidade da Matola, Província de Maputo – Moçambique.</span>
+        </p>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <h4 class="font-label text-label-sm uppercase tracking-wider text-branco" data-design-text-token="label-sm">Navegação</h4>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-md">
+          <li><a href="#inicio" class="hover:text-branco transition-colors">Início</a></li>
+          <li><a href="#sobre-nos" class="hover:text-branco transition-colors">Sobre Nós</a></li>
+          <li><a href="#servicos" class="hover:text-branco transition-colors">Serviços</a></li>
+          <li><a href="#projectos" class="hover:text-branco transition-colors">Projectos</a></li>
+          <li><a href="#contactos" class="hover:text-branco transition-colors">Contactos</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h4 class="font-label text-label-sm uppercase tracking-wider text-branco" data-design-text-token="label-sm">Canais Institucionais</h4>
+        <a href="tel:+258823955970" class="font-body text-body-md text-branco hover:text-verde-claro transition-colors inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[18px] text-verde-secundario shrink-0">call</span>
+          <span>+258 82 395 5970 (Telefone &amp; WhatsApp)</span>
+        </a>
+        <a href="mailto:geral@amnsolucoesintegradas.com" class="font-body text-body-md text-branco hover:text-verde-claro transition-colors inline-flex items-center gap-gutter-xs break-all" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[18px] text-verde-secundario shrink-0">mail</span>
+          <span>geral@amnsolucoesintegradas.com</span>
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-light-outline/25">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-md text-verde-claro/80">
+        <span data-design-text-token="body-md">© 2026 AMN Soluções Integradas, LDA. Todos os direitos reservados.</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matola · Maputo · Moçambique</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.service-filter-btn');
+      var cards = document.querySelectorAll('.service-card');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface', 'text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface', 'text-light-on-surface-variant');
+
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

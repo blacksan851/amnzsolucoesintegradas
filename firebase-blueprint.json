@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "CompanyInfo": {
+      "title": "CompanyInfo",
+      "description": "Dados institucionais públicos da AMN Soluções Integradas, LDA exibidos no website público.",
+      "type": "object",
+      "properties": {
+        "heroBadge": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "heroTitle": { "type": "string", "minLength": 4, "maxLength": 255 },
+        "heroSubtitle": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "aboutTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "aboutText1": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "aboutText2": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "mission": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "vision": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "values": { "type": "array", "description": "Lista limitada até 12 valores institucionais." },
+        "commitment": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 255 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "whatsapp": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "hours": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroBadge",
+        "heroTitle",
+        "heroSubtitle",
+        "aboutTitle",
+        "aboutText1",
+        "aboutText2",
+        "mission",
+        "vision",
+        "values",
+        "commitment",
+        "address",
+        "email",
+        "phone",
+        "whatsapp",
+        "hours",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Áreas de actuação, serviços e linhas de produtos da AMN Soluções Integradas.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "categoryTag": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "filterGroup": { "type": "string", "enum": ["comercio", "operacoes"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "items": { "type": "array" },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "accentTone": { "type": "string", "enum": ["primary", "secondary", "dark"] },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "order",
+        "code",
+        "categoryTag",
+        "filterGroup",
+        "title",
+        "items",
+        "icon",
+        "accentTone",
+        "published",
+        "featured",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Projectos e registos de galeria do portfólio público.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "client": { "type": "string", "maxLength": 140 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "location",
+        "client",
+        "summary",
+        "imageUrl",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Imagens institucionais atribuídas às secções do website público.",
+      "type": "object",
+      "properties": {
+        "slot": { "type": "string", "enum": ["hero", "about", "commitment"] },
+        "label": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "alt": { "type": "string", "minLength": 3, "maxLength": 255 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slot", "label", "url", "alt", "updatedAt"]
+    },
+    "SocialLink": {
+      "title": "SocialLink",
+      "description": "Canais digitais exibidos no rodapé institucional.",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platform", "url", "active", "order", "updatedAt"]
+    },
+    "SitePage": {
+      "title": "SitePage",
+      "description": "Configuração de páginas e secções geridas pelo painel administrativo.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 500 },
+        "metaTitle": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "metaDescription": { "type": "string", "maxLength": 500 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "subtitle", "metaTitle", "metaDescription", "visible", "order", "updatedAt"]
+    },
+    "PublicSeo": {
+      "title": "PublicSeo",
+      "description": "Metadados públicos de SEO e estado de manutenção.",
+      "type": "object",
+      "properties": {
+        "seoTitle": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "seoDescription": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "seoKeywords": { "type": "string", "maxLength": 500 },
+        "ogImageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seoTitle", "seoDescription", "seoKeywords", "ogImageUrl", "maintenanceMode", "updatedAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Configurações operacionais privadas do painel administrativo.",
+      "type": "object",
+      "properties": {
+        "antiSpamEnabled": { "type": "boolean" },
+        "notifyEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["antiSpamEnabled", "notifyEmail", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Mensagens e pedidos de orçamento submetidos pelos clientes.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "company": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "service": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["nova", "tratamento", "respondida", "arquivada"] },
+        "internalNote": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "company",
+        "email",
+        "phone",
+        "service",
+        "subject",
+        "message",
+        "status",
+        "internalNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Perfil RBAC de utilizador autorizado do painel administrativo.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["ADMIN", "EDITOR"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Lista de autorização prévia por email para acesso via Firebase Authentication.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["ADMIN", "EDITOR"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active", "createdAt", "updatedAt"]
+    },
+    "SystemSeed": {
+      "title": "SystemSeed",
+      "description": "Registo de inicialização única da base Firestore.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/site_content/{docId}": {
+      "schema": { "$ref": "#/entities/CompanyInfo" },
+      "description": "Conteúdo institucional público (documento 'company')."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Serviços e áreas de actuação públicas."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Galeria e portfólio de projectos realizados."
+    },
+    "/media/{slotId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Imagens públicas do website."
+    },
+    "/socials/{socialId}": {
+      "schema": { "$ref": "#/entities/SocialLink" },
+      "description": "Redes sociais institucionais."
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/SitePage" },
+      "description": "Gestão de páginas e secções do website."
+    },
+    "/public_seo/{docId}": {
+      "schema": { "$ref": "#/entities/PublicSeo" },
+      "description": "Metadados SEO públicos."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Configurações operacionais privadas de administradores."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Solicitações e mensagens recebidas via formulário de contactos (PII restrita)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Contas administrativas autorizadas indexadas pelo UID do Firebase Auth."
+    },
+    "/invites/{emailId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Autorizações de acesso por email geridas por administradores."
+    },
+    "/system/{docId}": {
+      "schema": { "$ref": "#/entities/SystemSeed" },
+      "description": "Sentinela de inicialização única."
+    }
+  }
+}

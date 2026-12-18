@@ -1,0 +1,6 @@
+{
+  "name": "AMN Soluções Integradas, LDA",
+  "description": "Plataforma institucional e painel administrativo CMS da AMN Soluções Integradas, LDA em Moçambique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

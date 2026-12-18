@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(180)
+  passwordHash String   @db.VarChar(255)
+  role         String   @default("ADMIN") @db.VarChar(32)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model CompanyInfo {
+  id           Int      @id @default(1)
+  heroBadge    String   @db.VarChar(160)
+  heroTitle    String   @db.VarChar(255)
+  heroSubtitle String   @db.Text
+  aboutTitle   String   @db.VarChar(160)
+  aboutText1   String   @db.Text
+  aboutText2   String   @db.Text
+  mission      String   @db.Text
+  vision       String   @db.Text
+  valuesJson   String   @db.Text
+  commitment   String   @db.Text
+  address      String   @db.VarChar(255)
+  email        String   @db.VarChar(180)
+  phone        String   @db.VarChar(64)
+  whatsapp     String   @db.VarChar(64)
+  hours        String   @db.VarChar(160)
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  order       Int      @default(1)
+  code        String   @db.VarChar(16)
+  categoryTag String   @db.VarChar(80)
+  filterGroup String   @db.VarChar(40)
+  title       String   @db.VarChar(160)
+  itemsJson   String   @db.Text
+  icon        String   @db.VarChar(64)
+  accentTone  String   @default("primary") @db.VarChar(32)
+  published   Boolean  @default(true)
+  featured    Boolean  @default(false)
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+  @@index([published])
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(180)
+  category  String   @db.VarChar(100)
+  location  String   @db.VarChar(140)
+  client    String   @db.VarChar(140)
+  summary   String   @db.Text
+  imageUrl  String   @db.VarChar(500)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published])
+}
+
+model MediaAsset {
+  id        Int      @id @default(autoincrement())
+  slot      String   @unique @db.VarChar(64)
+  label     String   @db.VarChar(140)
+  url       String   @db.VarChar(500)
+  alt       String   @db.VarChar(255)
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id           Int      @id @default(autoincrement())
+  fullName     String   @db.VarChar(140)
+  company      String   @default("") @db.VarChar(140)
+  email        String   @db.VarChar(180)
+  phone        String   @db.VarChar(64)
+  service      String   @db.VarChar(140)
+  subject      String   @db.VarChar(180)
+  message      String   @db.Text
+  status       String   @default("nova") @db.VarChar(32)
+  internalNote String   @default("") @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model SocialLink {
+  id        Int      @id @default(autoincrement())
+  platform  String   @unique @db.VarChar(64)
+  url       String   @db.VarChar(500)
+  active    Boolean  @default(true)
+  order     Int      @default(1)
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id              Int      @id @default(1)
+  seoTitle        String   @db.VarChar(180)
+  seoDescription  String   @db.Text
+  seoKeywords     String   @db.VarChar(500)
+  ogImageUrl      String   @db.VarChar(500)
+  antiSpamEnabled Boolean  @default(true)
+  maintenanceMode Boolean  @default(false)
+  notifyEmail     String   @db.VarChar(180)
+  updatedAt       DateTime @updatedAt
+}
